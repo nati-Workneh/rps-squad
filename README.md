@@ -1,50 +1,27 @@
-# Squad RPS — Team 10
+# RPS Squad
 
-משחק טקטי בדפדפן — שחקן מול מחשב, בסגנון RPS Online.
-מבנה: React + TypeScript + Vite (frontend) | Python + FastAPI (backend).
-
----
-
-## הרצה מקומית
-
-```bash
-# Terminal 1 — Backend
-python -m uvicorn backend.python_api.app:app --host 127.0.0.1 --port 8000 --reload
-
-# Terminal 2 — Frontend
-npm --prefix frontend/app install   # פעם ראשונה בלבד
-npm --prefix frontend/app run dev
-# → http://localhost:5173
-```
+A tactical browser-based Rock-Paper-Scissors game where two squads fight on a grid board — player vs computer. Built as a full-stack project by Team 10.
 
 ---
 
-## פקודות
+## Tech Stack
 
-```bash
-# Frontend
-npm --prefix frontend/app run dev          # dev server
-npm --prefix frontend/app run build        # build
-npm --prefix frontend/app run test         # unit tests + coverage
-npm --prefix frontend/app run test:watch   # watch mode
-npm --prefix frontend/app run lint         # TypeScript check
-
-# Backend
-python -m pytest backend/python_api/tests/ -v
-
-# E2E (שני השרתים חייבים לרוץ)
-npx playwright test
-```
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| Frontend | React + TypeScript + Vite | Game UI, board rendering, animations |
+| Backend | Python + FastAPI | Game logic, move validation, AI opponent |
+| Testing | Vitest + Playwright + pytest | Unit, integration, and E2E tests |
+| Infra | Docker + docker-compose | One-command deployment |
 
 ---
 
-## מבנה תיקיות
+## Project Structure
 
 ```
 frontend/
-  app/                    ← Vite app (entry point)
+  app/                    ← Vite entry point
   modules/
-    shared/src/           ← Types, constants, utils (pure)
+    shared/src/           ← Types, constants, utils
     game/src/
       components/         ← GameScreen, GameBoard, BoardCell, UnitSprite, Sidebar
       hooks/              ← useGame
@@ -52,16 +29,68 @@ backend/
   python_api/
     app.py                ← FastAPI routes
     config.py             ← Board constants
-    tests/                ← pytest
-docs/
-  PRD.md                  ← Product requirements
-  ARCHITECTURE.md         ← Technical design
-  sprints/sprint_01/      ← Current sprint
+    tests/                ← pytest suite
+assets/                   ← Audio and image assets
+docs/                     ← PRD, architecture, sprint notes
+tests/                    ← Playwright E2E tests
 ```
 
 ---
 
-## Sprint הנוכחי
+## Key Features
 
-**Sprint 01 — Board Foundation**
-ראה `docs/sprints/sprint_01/sprint_01_index.md`
+- **Tactical grid board** — units move and battle on a 2D grid
+- **RPS combat system** — Rock beats Scissors, Scissors beats Paper, Paper beats Rock
+- **AI opponent** — computer-controlled enemy squad with game logic in FastAPI
+- **Animated sprites** — character jump and battle animations
+- **Full test coverage** — unit tests (Vitest), backend tests (pytest), E2E tests (Playwright)
+- **Docker-ready** — deploy the full stack with a single command
+
+---
+
+## Getting Started
+
+### Local Development
+
+```bash
+# Terminal 1 — Backend
+python -m uvicorn backend.python_api.app:app --host 127.0.0.1 --port 8000 --reload
+
+# Terminal 2 — Frontend
+npm --prefix frontend/app install   # first time only
+npm --prefix frontend/app run dev
+# → http://localhost:5173
+```
+
+### Docker (full stack)
+
+```bash
+docker-compose up --build
+# → http://localhost
+```
+
+---
+
+## Running Tests
+
+```bash
+# Frontend unit tests + coverage
+npm --prefix frontend/app run test
+
+# Backend tests
+python -m pytest backend/python_api/tests/ -v
+
+# E2E tests (both servers must be running)
+npx playwright test
+```
+
+---
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and fill in values as needed.
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `ANTHROPIC_API_KEY` | Enables Claude-powered squad generation | Optional |
+| `BACKEND_URL` | Backend URL for nginx routing | Optional |
